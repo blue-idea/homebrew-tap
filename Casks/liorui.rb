@@ -1,6 +1,6 @@
 cask "liorui" do
-  version "1.0.3"
-  sha256 "b5ffc516a5472932c53d502a0806b4082d46a325f2493db039e8f27bc8299e9d"
+  version "0.1.4"
+  sha256 "acb5e7bb58c1299ad275b54197b816bba549e123ead76405ea5889c7ad5c6273"
 
   url "https://github.com/blue-idea/liorui/releases/download/v#{version}/LiorUI.dmg"
   name "LiorUI"
