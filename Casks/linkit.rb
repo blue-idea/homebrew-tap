@@ -1,6 +1,6 @@
 cask "linkit" do
-  version "0.6.4"
-  sha256 "4f8d9873daae9c7f404e07a58612fbee6e0f583b9d33195211ac78ab010ab6f5"
+  version "0.6.5"
+  sha256 "5e8acf016cf63971f0ff739310e7f427fd16e44556d67b2aa3727083dcb53fcd"
 
   url "https://github.com/blue-idea/linkit/releases/download/v#{version}/Linkit.dmg"
   name "Linkit"
