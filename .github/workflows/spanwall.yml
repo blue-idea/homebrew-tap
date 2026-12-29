@@ -1,0 +1,46 @@
+name: Sync SpanWall
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency: sync-spanwall
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test scripts/spanwall.test.mjs
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(gh api repos/blue-idea/SpanWall/releases/latest)
+          tag=$(jq -er '.tag_name' <<< "$release")
+          hash=$(jq -er '.assets[] | select(.name=="SpanWall.dmg") | .digest | select(startswith("sha256:")) | ltrimstr("sha256:")' <<< "$release")
+          node scripts/spanwall.mjs "$tag" "$hash"
+          git add Casks/spanwall.rb
+          if git diff --cached --quiet; then exit 0; fi
+          gh release download "$tag" -R blue-idea/SpanWall -p SpanWall.dmg
+          echo "$hash  SpanWall.dmg" | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update SpanWall to $tag"
+          git push
+  verify:
+    if: github.event_name == 'workflow_dispatch'
+    needs: sync
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - run: |
+          brew tap blue-idea/tap
+          ruby -c "$(brew --repo blue-idea/tap)/Casks/spanwall.rb"
+          brew install --cask blue-idea/tap/spanwall
+          test -x /Applications/SpanWall.app/Contents/MacOS/SpanWall
+          codesign --verify --deep --strict /Applications/SpanWall.app
+          brew uninstall --cask spanwall

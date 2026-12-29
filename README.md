@@ -4,6 +4,10 @@ This repository distributes official macOS universal builds for:
 - **BuildUI**: https://github.com/blue-idea/BuildUI
 - **Linkit**: https://github.com/blue-idea/linkit
 
+## SpanWall
+
+Install with `brew install --cask blue-idea/tap/spanwall` and upgrade with `brew upgrade --cask spanwall`. The universal DMG is ad-hoc signed and not notarized. Gatekeeper may prevent launch.
+
 ## Install
 
 ```shell
