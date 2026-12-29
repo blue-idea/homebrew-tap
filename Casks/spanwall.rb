@@ -1,6 +1,6 @@
 cask "spanwall" do
-  version "0.1.0"
-  sha256 "593d6734e4dfc43eda76bfd491521f78e04b56bcd78c3c855dc2217b31639467"
+  version "0.1.1"
+  sha256 "0a569adde3a3c36bd07e7a82443b77f18621e1d4a9818d72d88469818feec0d9"
 
   url "https://github.com/blue-idea/SpanWall/releases/download/v#{version}/SpanWall.dmg"
   name "SpanWall"
