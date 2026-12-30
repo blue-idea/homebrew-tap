@@ -8,6 +8,7 @@ cask "wallecho" do
   homepage "https://github.com/blue-idea/WallEcho"
 
   auto_updates true
+  depends_on :macos
 
   app "WallEcho.app"
 end
